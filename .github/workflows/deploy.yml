@@ -84,7 +84,7 @@ jobs:
       - name: Deploy to Firebase
         run: |
           npx --yes firebase-tools@15 deploy \
-            --only "hosting:tietu,functions:tietu_api" \
+            --only "hosting:tietu,functions:tietu:tietu_api" \
             --project ${{ secrets.FIREBASE_PROJECT_ID }} \
             --non-interactive
         env:
