@@ -55,6 +55,7 @@ const deployPkg = {
     "firebase-admin": "^12.7.0",
     "firebase-functions": "^6.0.1",
   },
+  overrides: { "uuid": "^11.1.1" },
 };
 await writeFile(
   resolve(libDir, "package.json"),
