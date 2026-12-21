@@ -8,7 +8,7 @@ export interface RewriteTextsInput {
   originalTexts: string[];
 }
 
-const DEFAULT_TEXT_MODEL = "gemini-2.5-flash";
+const DEFAULT_TEXT_MODEL = "gemini-3.5-flash-lite";
 
 function modelName(): string {
   return process.env["GEMINI_TEXT_MODEL"]?.trim() || DEFAULT_TEXT_MODEL;

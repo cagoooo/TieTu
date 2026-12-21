@@ -10,7 +10,7 @@ export interface VerifyTextsInput {
   expectedCount: number;
 }
 
-const DEFAULT_VERIFY_MODEL = "gemini-2.5-flash";
+const DEFAULT_VERIFY_MODEL = "gemini-3.5-flash-lite";
 
 function modelName(): string {
   return process.env["GEMINI_VERIFY_MODEL"]?.trim() || DEFAULT_VERIFY_MODEL;
