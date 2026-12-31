@@ -83,5 +83,6 @@ overrides:
   "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
   esbuild: "0.28.1"
   '@grpc/grpc-js': '^1.14.7'
+  '@sentry/bundler-plugins>glob': '^15.0.14'
   postcss-selector-parser: '^6.1.6'
   'uuid@<11.1.1': '^11.1.1'
