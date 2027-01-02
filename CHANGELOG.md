@@ -1,5 +1,12 @@
 # 更新日誌 (Changelog)
 
+## [0.4.0] - 2027-01-02
+
+### 變更 (Changed)
+- **Gemini 技能全面升級為一鍵分享超連結**：移除「下載 `SKILL.md` 再手動上傳」舊流程，首頁主按鈕改為原生超連結直跳官方分享頁（`https://gemini.google.com/customize/skills/d/1efhQCd4mo61olZifZQ-u3CBRZelpkeqX?usp=sharing`），免下載、免上傳、不觸發彈窗封鎖，電腦／平板／手機皆可 10 秒加入成自己的技能。
+- **新增「📋 複製分享連結」鈕與非阻斷提示**：方便多 Google 帳號使用者切換個人／學校帳號分頁開啟，或直接轉傳給同事好友；安裝引導精簡為 3 步驟，手動複製備案收至卡片底部折疊 `<details>`。
+- **前後端與 SEO 單一來源同步**：建立 `src/lib/gemini-skill.ts` 單一來源常數與白名單檢查，同步更新後端暫停／429 提示訊息與 `skillUrl`、`index.html` JSON-LD FAQPage、`llms.txt`、`README.md`，並補上自動化回歸測試鎖定目標分享連結與禁用舊流程字串。
+
 ## [0.3.1] - 2026-11-26
 
 ### 修改 (Changed)

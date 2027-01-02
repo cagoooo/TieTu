@@ -14,8 +14,11 @@ import type { RequestHandler } from "express";
  */
 export const GENERATION_PAUSED = true;
 
+export const GEMINI_SKILL_SHARE_URL =
+  "https://gemini.google.com/customize/skills/d/1efhQCd4mo61olZifZQ-u3CBRZelpkeqX?usp=sharing";
+
 export const GENERATION_PAUSED_MESSAGE =
-  "測試期間 AI 生圖暫停中，暫時無法生成貼圖。造成不便，敬請見諒！";
+  "測試期間站內 AI 生圖暫停中，推薦改用下方「一鍵加入 Gemini 技能」免費畫 24 格貼圖，再回本站一鍵切割去背！";
 
 export function rejectIfGenerationPaused(): RequestHandler {
   return (_req, res, next) => {
@@ -26,6 +29,7 @@ export function rejectIfGenerationPaused(): RequestHandler {
     res.status(503).json({
       error: GENERATION_PAUSED_MESSAGE,
       code: "generation_paused",
+      skillUrl: GEMINI_SKILL_SHARE_URL,
     });
   };
 }

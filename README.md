@@ -2,7 +2,7 @@
 
 > 上傳一張大頭照 → 自訂主題與 24 個文字標籤 → AI 生成 4×6 共 24 張 Q 版貼圖 → 下載成 PNG / 24 張 ZIP / **LINE 個人原創貼圖上架包**。
 
-> 📌 **目前版本：v0.1.1**（依據 `CHANGELOG.md`）
+> 📌 **目前版本：v0.4.0**（依據 `CHANGELOG.md`）
 
 | 介面 | 後端 | 模型 | 部署 |
 |---|---|---|---|
@@ -44,6 +44,7 @@
 - **主題客製**:輸入關鍵字(如「馬年、太空人、黏土風」),一鍵套用到 24 格
 - **24 格自訂文字**:每格 1–8 字繁中,可單獨修改
 - **AI 生成**:Google Gemini 2.5 Flash Image(Nano Banana Pro)multimodal,輸入照片 + prompt 生成 4×6 sticker sheet
+- **Gemini 技能一鍵加入**:支援官方分享超連結（`https://gemini.google.com/customize/skills/d/1efhQCd4mo61olZifZQ-u3CBRZelpkeqX?usp=sharing`），免下載檔案、免手動上傳即可加入成自己的 Gemini 技能免費畫 24 格貼圖，再上傳回本站一鍵切割去背打包
 - **客戶端切片**:Canvas 切成 24 張獨立 PNG
 - **單張微調**:旋轉 ±15°、平移 ±15%、縮放 80–120%,即時預覽
 - **三種下載格式**:整張 PNG、24 張 ZIP、**LINE 上架版 ZIP**(24 張 370×320 + main.png 240×240 + tab.png 96×74 + README.txt)
@@ -128,6 +129,7 @@ TieTu/
 │   │       ├── App.tsx           # QueryClient + Wouter + Toaster
 │   │       ├── pages/{home,not-found}.tsx
 │   │       ├── components/
+│   │       │   ├── gemini-skill-card.tsx          # Gemini 技能一鍵分享連結＋上傳貼圖表切圖
 │   │       │   ├── sticker-generator.tsx          # 上傳+24格輸入+Turnstile
 │   │       │   ├── sticker-result.tsx             # 切片預覽+下載
 │   │       │   ├── sticker-tile-editor.tsx        # 單格旋轉/平移/縮放
@@ -142,6 +144,7 @@ TieTu/
 │   │       │   ├── use-toast.ts
 │   │       │   └── use-sticker-history-storage.ts # IndexedDB quota 自動釋放
 │   │       └── lib/
+│   │           ├── gemini-skill.ts                # Gemini 技能一鍵分享連結單一來源常數與白名單
 │   │           ├── utils.ts                       # cn() helper
 │   │           ├── sticker-utils.ts               # 切片、micro-adjust、LINE pack、洪泛去背
 │   │           └── sticker-history.ts             # IndexedDB CRUD + JPEG 壓縮

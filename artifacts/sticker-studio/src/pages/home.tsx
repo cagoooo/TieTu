@@ -385,22 +385,25 @@ export default function Home() {
                 transition={{ duration: 0.3 }}
                 className="w-full"
               >
-                {generation.paused && (
-                  <div
-                    role="status"
-                    data-testid="generation-paused-banner"
-                    className="mb-5 flex items-start gap-3 rounded-[18px] border-[3px] border-ink bg-[#FFF4D6] px-4 py-3 text-ink sm:items-center sm:px-5"
-                    style={{ boxShadow: "0 5px 0 #221B1C" }}
-                  >
-                    <span className="text-[26px] leading-none" aria-hidden="true">
-                      ⏸️
-                    </span>
-                    <div className="text-[14px] font-bold leading-relaxed sm:text-[15px]">
-                      {generation.message ?? "測試期間 AI 生圖暫停中，暫時無法生成貼圖。"}
+                <div className="px-5 pt-5 sm:px-[30px] sm:pt-6">
+                  {generation.paused && (
+                    <div
+                      role="status"
+                      data-testid="generation-paused-banner"
+                      className="mb-5 flex items-start gap-3 rounded-[18px] border-[3px] border-ink bg-[#FFF4D6] px-4 py-3 text-ink sm:items-center sm:px-5"
+                      style={{ boxShadow: "0 5px 0 #221B1C" }}
+                    >
+                      <span className="text-[26px] leading-none" aria-hidden="true">
+                        ⏸️
+                      </span>
+                      <div className="text-[14px] font-bold leading-relaxed sm:text-[15px]">
+                        {generation.message ??
+                          "測試期間站內 AI 生圖暫停中，推薦直接用下方「一鍵加入 Gemini 技能」免費畫 24 格貼圖，再回本站自動切圖去背！"}
+                      </div>
                     </div>
-                  </div>
-                )}
-                <GeminiSkillCard onSheetUploaded={handleSheetUploaded} />
+                  )}
+                  <GeminiSkillCard onSheetUploaded={handleSheetUploaded} />
+                </div>
                 <StickerGenerator
                   ref={generatorRef}
                   onSubmit={handleGenerate}

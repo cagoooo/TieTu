@@ -26,6 +26,7 @@ import { verifyTurnstile } from "../middlewares/verify-turnstile";
 import {
   GENERATION_PAUSED,
   GENERATION_PAUSED_MESSAGE,
+  GEMINI_SKILL_SHARE_URL,
   rejectIfGenerationPaused,
 } from "../lib/generation-pause";
 
@@ -267,11 +268,12 @@ router.post(
         await notifyChat({ event: "blocked", user: authedUser, styleId, remaining: 0 });
       }
       res.status(429).json({
-        error: `今天的 ${DAILY_GENERATE_LIMIT} 次已經用完囉，明天（台北時間午夜後）再來玩！`,
+        error: `今天的 ${DAILY_GENERATE_LIMIT} 次已經用完囉，明天（台北時間午夜後）再來玩，或改用一鍵加入 Gemini 技能免費畫圖再回來切圖！`,
         code: "quota/daily-limit",
         scope: "day",
         dailyLimit: DAILY_GENERATE_LIMIT,
         dailyRemaining: 0,
+        skillUrl: GEMINI_SKILL_SHARE_URL,
       });
       return;
     }
@@ -571,6 +573,7 @@ router.get("/stickers/status", (_req, res) => {
   res.json({
     generationPaused: GENERATION_PAUSED,
     message: GENERATION_PAUSED ? GENERATION_PAUSED_MESSAGE : null,
+    skillUrl: GEMINI_SKILL_SHARE_URL,
   });
 });
 
